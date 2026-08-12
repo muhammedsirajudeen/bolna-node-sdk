@@ -7,6 +7,10 @@ export interface BolnaClientOptions {
    * Optional base URL for the API. Defaults to production API.
    */
   baseUrl?: string;
+  /**
+   * Optional API version. Defaults to 'v2'.
+   */
+  apiVersion?: string;
 }
 
 export interface ApiResponse<T> {

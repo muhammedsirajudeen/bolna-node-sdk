@@ -32,11 +32,30 @@ describe('BolnaClient', () => {
     const result = await client.agents.ping();
 
     expect(global.fetch).toHaveBeenCalledWith(
-      'https://api.bolna.dev/v1/ping',
+      'https://api.bolna.ai/ping',
       expect.objectContaining({
         headers: expect.any(Headers),
       })
     );
     expect(result).toEqual(mockResponse);
+  });
+
+  it('should make a getAgent request correctly', async () => {
+    const mockAgentResponse = { id: 'test_agent_123', agent_name: 'Test Agent' };
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockAgentResponse,
+    });
+
+    const client = new BolnaClient({ apiKey: 'test_key' });
+    const result = await client.agents.getAgent('test_agent_123');
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.bolna.ai/v2/agent/test_agent_123',
+      expect.objectContaining({
+        headers: expect.any(Headers),
+      })
+    );
+    expect(result).toEqual(mockAgentResponse);
   });
 });

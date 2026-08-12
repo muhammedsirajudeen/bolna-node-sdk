@@ -7,7 +7,7 @@ export class BolnaClient {
   private http: HttpUtils;
 
   constructor(options?: Partial<BolnaClientOptions>) {
-    this.http = new HttpUtils(options?.apiKey, options?.baseUrl);
+    this.http = new HttpUtils(options?.apiKey, options?.baseUrl, options?.apiVersion);
     this.agents = new AgentClient(this.http);
   }
 
@@ -21,6 +21,9 @@ export class BolnaClient {
     this.http.setApiKey(options.apiKey);
     if (options.baseUrl) {
       this.http.setBaseUrl(options.baseUrl);
+    }
+    if (options.apiVersion) {
+      this.http.setApiVersion(options.apiVersion);
     }
   }
 }

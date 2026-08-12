@@ -1,10 +1,12 @@
 export class HttpUtils {
     private apiKey?: string;
     private baseUrl: string;
+    public apiVersion: string;
 
-    constructor(apiKey?: string, baseUrl: string = 'https://api.bolna.dev/v1') {
+    constructor(apiKey?: string, baseUrl: string = 'https://api.bolna.ai', apiVersion: string = 'v2') {
         this.apiKey = apiKey;
         this.baseUrl = baseUrl;
+        this.apiVersion = apiVersion;
     }
 
     setApiKey(apiKey: string) {
@@ -13,6 +15,10 @@ export class HttpUtils {
 
     setBaseUrl(baseUrl: string) {
         this.baseUrl = baseUrl;
+    }
+
+    setApiVersion(apiVersion: string) {
+        this.apiVersion = apiVersion;
     }
 
     /**

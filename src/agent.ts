@@ -9,7 +9,7 @@ export class AgentClient {
    * @param agentId Unique identifier for the agent
    */
   async getAgent(agentId: string): Promise<AgentV2> {
-    return this.http.request<AgentV2>(`/agent/${agentId}`);
+    return this.http.request<AgentV2>(`/${this.http.apiVersion}/agent/${agentId}`);
   }
 
   /**
