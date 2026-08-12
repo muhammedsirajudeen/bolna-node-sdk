@@ -18,7 +18,7 @@ describe('BolnaClient', () => {
 
   it('should throw if request is made without initialization', async () => {
     const client = new BolnaClient();
-    await expect(client.ping()).rejects.toThrow(/not initialized/);
+    await expect(client.agents.ping()).rejects.toThrow(/not initialized/);
   });
 
   it('should make a ping request correctly', async () => {
@@ -29,7 +29,7 @@ describe('BolnaClient', () => {
     });
 
     const client = new BolnaClient({ apiKey: 'test_key' });
-    const result = await client.ping();
+    const result = await client.agents.ping();
 
     expect(global.fetch).toHaveBeenCalledWith(
       'https://api.bolna.dev/v1/ping',

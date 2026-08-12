@@ -1,14 +1,14 @@
 import { AgentClient } from "./agent";
+import { HttpUtils } from "./util";
 import { BolnaClientOptions } from "./types";
 
-export class BolnaClient extends AgentClient {
-  protected apiKey?: string;
-  protected baseUrl: string;
+export class BolnaClient {
+  public agents: AgentClient;
+  private http: HttpUtils;
 
   constructor(options?: Partial<BolnaClientOptions>) {
-    super();
-    this.apiKey = options?.apiKey;
-    this.baseUrl = options?.baseUrl || 'https://api.bolna.dev/v1'; // Adjust default URL as needed
+    this.http = new HttpUtils(options?.apiKey, options?.baseUrl);
+    this.agents = new AgentClient(this.http);
   }
 
   /**
@@ -18,11 +18,9 @@ export class BolnaClient extends AgentClient {
     if (!options.apiKey) {
       throw new Error('API key is required to initialize BolnaClient');
     }
-    this.apiKey = options.apiKey;
+    this.http.setApiKey(options.apiKey);
     if (options.baseUrl) {
-      this.baseUrl = options.baseUrl;
+      this.http.setBaseUrl(options.baseUrl);
     }
   }
-  // TODO: Add actual API methods here
-  // e.g. async createAgent(config: AgentConfig): Promise<Agent> { ... }
 }

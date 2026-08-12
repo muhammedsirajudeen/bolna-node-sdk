@@ -1,6 +1,22 @@
 import { HttpUtils } from "./util";
+import { ApiResponse, AgentV2 } from "./types";
 
-export class AgentClient extends HttpUtils {
-  // TODO: Add more Agent API methods here, e.g., createAgent, getAgent, etc.
-  // Note: Inherits request() and ping() from HttpUtils.
+export class AgentClient {
+  constructor(private http: HttpUtils) {}
+
+  /**
+   * Retrieve an agent by ID
+   * @param agentId Unique identifier for the agent
+   */
+  async getAgent(agentId: string): Promise<AgentV2> {
+    return this.http.request<AgentV2>(`/agent/${agentId}`);
+  }
+
+  /**
+   * Example method to get some resource
+   * Replace this with actual Bolna API methods
+   */
+  async ping(): Promise<ApiResponse<{ status: string }>> {
+    return this.http.request<{ data: { status: string } }>('/ping');
+  }
 }

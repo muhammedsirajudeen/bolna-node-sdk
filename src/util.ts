@@ -1,13 +1,24 @@
-import { ApiResponse } from "./types";
-
 export class HttpUtils {
-    protected apiKey?: string;
-    protected baseUrl: string = 'https://api.bolna.dev/v1';
+    private apiKey?: string;
+    private baseUrl: string;
+
+    constructor(apiKey?: string, baseUrl: string = 'https://api.bolna.dev/v1') {
+        this.apiKey = apiKey;
+        this.baseUrl = baseUrl;
+    }
+
+    setApiKey(apiKey: string) {
+        this.apiKey = apiKey;
+    }
+
+    setBaseUrl(baseUrl: string) {
+        this.baseUrl = baseUrl;
+    }
 
     /**
      * Internal method to handle HTTP requests
      */
-    protected async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+    async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
         if (!this.apiKey) {
             throw new Error('BolnaClient is not initialized. Please call initialise() with your API key.');
         }
@@ -28,13 +39,5 @@ export class HttpUtils {
         }
 
         return response.json();
-    }
-
-    /**
-     * Example method to get some resource
-     * Replace this with actual Bolna API methods
-     */
-    async ping(): Promise<ApiResponse<{ status: string }>> {
-        return this.request<{ data: { status: string } }>('/ping');
     }
 }
