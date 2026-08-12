@@ -106,6 +106,26 @@ describe('BolnaClient', () => {
     expect(result).toEqual(mockDeleteResponse);
   });
 
+  it('should make a stopAgentCalls request correctly', async () => {
+    const mockStopResponse = { stopped_executions: ['c8098ad0-29f6-456d-1234-7b93ad224059'] };
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockStopResponse,
+    });
+
+    const client = new BolnaClient({ apiKey: 'test_key' });
+    const result = await client.agents.stopAgentCalls('existing_agent_123');
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.bolna.ai/v2/agent/existing_agent_123/stop',
+      expect.objectContaining({
+        method: 'POST',
+        headers: expect.any(Headers),
+      })
+    );
+    expect(result).toEqual(mockStopResponse);
+  });
+
   it('should make a ping request correctly', async () => {
     const mockResponse = { data: { status: 'ok' } };
     (global.fetch as any).mockResolvedValueOnce({
