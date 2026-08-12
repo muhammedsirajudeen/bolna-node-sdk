@@ -1,6 +1,6 @@
-import { AgentClient } from "./agent";
-import { HttpUtils } from "./util";
-import { BolnaClientOptions } from "./types";
+import { AgentClient } from "./resources/agents.js";
+import { HttpUtils } from "./core/http.js";
+import { BolnaClientOptions } from "./types/index.js";
 
 export class BolnaClient {
   public agents: AgentClient;

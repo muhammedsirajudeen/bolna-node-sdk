@@ -1,5 +1,5 @@
-import { HttpUtils } from "./util";
-import { ApiResponse, AgentV2 } from "./types";
+import { HttpUtils } from "../core/http.js";
+import { ApiResponse, AgentV2 } from "../types/index.js";
 
 export class AgentClient {
   constructor(private http: HttpUtils) {}

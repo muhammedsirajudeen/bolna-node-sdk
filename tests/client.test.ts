@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { BolnaClient } from '../src/client';
+import { BolnaClient } from '../src/client.js';
 
 // Mock the global fetch
 global.fetch = vi.fn();
