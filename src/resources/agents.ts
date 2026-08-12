@@ -1,5 +1,5 @@
 import { HttpUtils } from "../core/http.js";
-import { ApiResponse, AgentV2, CreateAgentRequest, UpdateAgentRequest, PatchAgentRequest } from "../types/index.js";
+import { ApiResponse, AgentV2, CreateAgentRequest, UpdateAgentRequest, PatchAgentRequest, AgentExecution, ListExecutionsParams } from "../types/index.js";
 
 export class AgentClient {
   constructor(private http: HttpUtils) {}
@@ -53,6 +53,38 @@ export class AgentClient {
   async listAgents(): Promise<AgentV2[]> {
     return this.http.request<AgentV2[]>(`/${this.http.apiVersion}/agent/all`);
   }
+
+  /**
+   * Retrieve specific execution details of an agent
+   * @param agentId The unique identifier of the agent
+   * @param executionId The unique identifier of the execution
+   */
+  async getAgentExecution(agentId: string, executionId: string): Promise<AgentExecution> {
+    return this.http.request<AgentExecution>(`/${this.http.apiVersion}/agent/${agentId}/execution/${executionId}`);
+  }
+
+  /**
+   * List all executions for a given agent
+   * @param agentId The unique identifier of the agent
+   * @param params Pagination and filtering parameters
+   */
+  async getAllAgentExecutions(agentId: string, params?: ListExecutionsParams): Promise<AgentExecution[]> {
+    let query = '';
+    if (params) {
+      const searchParams = new URLSearchParams();
+      for (const [key, value] of Object.entries(params)) {
+        if (value !== undefined) {
+          searchParams.append(key, String(value));
+        }
+      }
+      const queryString = searchParams.toString();
+      if (queryString) {
+        query = `?${queryString}`;
+      }
+    }
+    return this.http.request<AgentExecution[]>(`/${this.http.apiVersion}/agent/${agentId}/executions${query}`);
+  }
+
 
   /**
    * Example method to get some resource

@@ -281,3 +281,30 @@ export interface PatchAgentRequest {
   agent_config?: PatchAgentConfig;
   agent_prompts?: Record<string, AgentPrompt>;
 }
+
+export interface AgentExecution {
+  id: string;
+  agent_id: string;
+  batch_id?: string;
+  conversation_duration?: number;
+  total_cost?: number;
+  status: 'scheduled' | 'queued' | 'rescheduled' | 'initiated' | 'ringing' | 'in-progress' | 'call-disconnected' | 'completed' | 'balance-low' | 'busy' | 'no-answer' | 'canceled' | 'failed' | 'stopped' | 'error';
+  error_message?: string;
+  answered_by_voice_mail?: boolean;
+  transcript?: string;
+  created_at?: string;
+  updated_at?: string;
+  cost_breakdown?: Record<string, number>;
+  telephony_data?: Record<string, any>;
+  transfer_call_data?: Record<string, any>;
+  batch_run_details?: Record<string, any>;
+  extracted_data?: Record<string, any> | null;
+  context_details?: Record<string, any>;
+}
+
+export interface ListExecutionsParams {
+  page?: number;
+  limit?: number;
+  status?: AgentExecution['status'];
+  [key: string]: any;
+}

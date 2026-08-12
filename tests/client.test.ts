@@ -21,6 +21,71 @@ describe('BolnaClient', () => {
     await expect(client.agents.ping()).rejects.toThrow(/not initialized/);
   });
 
+  it('should get agent execution details', async () => {
+    const mockResponse = { 
+      id: 'exec_123', 
+      agent_id: 'agent_123',
+      created_at: '2023-01-01T00:00:00Z',
+      updated_at: '2023-01-01T00:01:00Z',
+      status: 'completed',
+      cost: 0.05
+    };
+    
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockResponse,
+    });
+
+    const client = new BolnaClient({ apiKey: 'test_key' });
+    const result = await client.agents.getAgentExecution('agent_123', 'exec_123');
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.bolna.ai/v2/agent/agent_123/execution/exec_123',
+      expect.objectContaining({
+        headers: expect.any(Headers),
+      })
+    );
+    expect(result).toEqual(mockResponse);
+  });
+
+  it('should list all agent executions without parameters', async () => {
+    const mockResponse = [{ id: 'exec_123', agent_id: 'agent_123', status: 'completed' }];
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockResponse,
+    });
+
+    const client = new BolnaClient({ apiKey: 'test_key' });
+    const result = await client.agents.getAllAgentExecutions('agent_123');
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.bolna.ai/v2/agent/agent_123/executions',
+      expect.objectContaining({
+        headers: expect.any(Headers),
+      })
+    );
+    expect(result).toEqual(mockResponse);
+  });
+
+  it('should list all agent executions with parameters', async () => {
+    const mockResponse = [{ id: 'exec_123', agent_id: 'agent_123', status: 'completed' }];
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockResponse,
+    });
+
+    const client = new BolnaClient({ apiKey: 'test_key' });
+    const result = await client.agents.getAllAgentExecutions('agent_123', { page: 1, limit: 10, status: 'completed' });
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.bolna.ai/v2/agent/agent_123/executions?page=1&limit=10&status=completed',
+      expect.objectContaining({
+        headers: expect.any(Headers),
+      })
+    );
+    expect(result).toEqual(mockResponse);
+  });
+
   it('should make a ping request correctly', async () => {
     const mockResponse = { data: { status: 'ok' } };
     (global.fetch as any).mockResolvedValueOnce({
