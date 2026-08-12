@@ -1,6 +1,8 @@
 # bolna-nodejs-sdk
 
-The official Node.js SDK for the Bolna API.
+The official Node.js SDK for the Bolna API. Under construction... Contributors Welcome!
+
+https://github.com/muhammedsirajudeen/bolna-node-sdk.git
 
 ## Installation
 
