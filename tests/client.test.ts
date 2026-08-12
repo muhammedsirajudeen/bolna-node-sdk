@@ -86,6 +86,26 @@ describe('BolnaClient', () => {
     expect(result).toEqual(mockResponse);
   });
 
+  it('should make a deleteAgent request correctly', async () => {
+    const mockDeleteResponse = { message: 'success', state: 'deleted' };
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockDeleteResponse,
+    });
+
+    const client = new BolnaClient({ apiKey: 'test_key' });
+    const result = await client.agents.deleteAgent('existing_agent_123');
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.bolna.ai/v2/agent/existing_agent_123',
+      expect.objectContaining({
+        method: 'DELETE',
+        headers: expect.any(Headers),
+      })
+    );
+    expect(result).toEqual(mockDeleteResponse);
+  });
+
   it('should make a ping request correctly', async () => {
     const mockResponse = { data: { status: 'ok' } };
     (global.fetch as any).mockResolvedValueOnce({

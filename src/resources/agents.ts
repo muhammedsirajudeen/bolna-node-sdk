@@ -87,6 +87,26 @@ export class AgentClient {
 
 
   /**
+   * Delete an existing agent and all its associated data
+   * @param agentId The unique identifier of the agent
+   */
+  async deleteAgent(agentId: string): Promise<{ message: string; state: string }> {
+    return this.http.request<{ message: string; state: string }>(`/${this.http.apiVersion}/agent/${agentId}`, {
+      method: 'DELETE'
+    });
+  }
+
+  /**
+   * Stop all queued calls for a specific agent
+   * @param agentId The unique identifier of the agent
+   */
+  async stopAgentCalls(agentId: string): Promise<{ stopped_executions: string[] }> {
+    return this.http.request<{ stopped_executions: string[] }>(`/${this.http.apiVersion}/agent/${agentId}/stop`, {
+      method: 'POST'
+    });
+  }
+
+  /**
    * Example method to get some resource
    * Replace this with actual Bolna API methods
    */
