@@ -1,5 +1,5 @@
 import { HttpUtils } from "../core/http.js";
-import { ApiResponse, AgentV2 } from "../types/index.js";
+import { ApiResponse, AgentV2, CreateAgentRequest } from "../types/index.js";
 
 export class AgentClient {
   constructor(private http: HttpUtils) {}
@@ -10,6 +10,17 @@ export class AgentClient {
    */
   async getAgent(agentId: string): Promise<AgentV2> {
     return this.http.request<AgentV2>(`/${this.http.apiVersion}/agent/${agentId}`);
+  }
+
+  /**
+   * Create a new agent
+   * @param payload The agent configuration and prompts
+   */
+  async createAgent(payload: CreateAgentRequest): Promise<AgentV2> {
+    return this.http.request<AgentV2>(`/${this.http.apiVersion}/agent`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
   }
 
   /**

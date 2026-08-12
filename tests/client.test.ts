@@ -58,4 +58,28 @@ describe('BolnaClient', () => {
     );
     expect(result).toEqual(mockAgentResponse);
   });
+
+  it('should make a createAgent request correctly', async () => {
+    const mockAgentResponse = { id: 'new_agent_123', agent_name: 'New Agent' };
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockAgentResponse,
+    });
+
+    const client = new BolnaClient({ apiKey: 'test_key' });
+    const payload = {
+      agent_config: { agent_name: 'New Agent' }
+    };
+    const result = await client.agents.createAgent(payload);
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.bolna.ai/v2/agent',
+      expect.objectContaining({
+        method: 'POST',
+        headers: expect.any(Headers),
+        body: JSON.stringify(payload),
+      })
+    );
+    expect(result).toEqual(mockAgentResponse);
+  });
 });

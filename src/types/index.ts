@@ -250,3 +250,8 @@ export interface AgentV2 {
   ingest_source_config?: IngestSourceConfig;
   agent_prompts?: AgentPrompt;
 }
+
+export interface CreateAgentRequest {
+  agent_config: Omit<AgentV2, 'id' | 'agent_status' | 'created_at' | 'updated_at' | 'agent_prompts'>;
+  agent_prompts?: Record<string, AgentPrompt>;
+}
