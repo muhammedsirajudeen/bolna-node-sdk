@@ -82,4 +82,74 @@ describe('BolnaClient', () => {
     );
     expect(result).toEqual(mockAgentResponse);
   });
+
+  it('should make an updateAgent request correctly', async () => {
+    const mockUpdateResponse = { agent_id: 'existing_agent_123', status: 'updated' };
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockUpdateResponse,
+    });
+
+    const client = new BolnaClient({ apiKey: 'test_key' });
+    const payload = {
+      agent_config: { agent_name: 'Updated Agent' }
+    };
+    const result = await client.agents.updateAgent('existing_agent_123', payload);
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.bolna.ai/v2/agent/existing_agent_123',
+      expect.objectContaining({
+        method: 'PUT',
+        headers: expect.any(Headers),
+        body: JSON.stringify(payload),
+      })
+    );
+    expect(result).toEqual(mockUpdateResponse);
+  });
+
+  it('should make a patchAgent request correctly', async () => {
+    const mockPatchResponse = { message: 'success', state: 'updated' };
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockPatchResponse,
+    });
+
+    const client = new BolnaClient({ apiKey: 'test_key' });
+    const payload = {
+      agent_config: { telephony_provider: 'sip-trunk' }
+    };
+    const result = await client.agents.patchAgent('existing_agent_123', payload);
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.bolna.ai/v2/agent/existing_agent_123',
+      expect.objectContaining({
+        method: 'PATCH',
+        headers: expect.any(Headers),
+        body: JSON.stringify(payload),
+      })
+    );
+    expect(result).toEqual(mockPatchResponse);
+  });
+
+  it('should make a listAgents request correctly', async () => {
+    const mockListResponse = [
+      { id: 'agent_1', agent_name: 'Agent 1' },
+      { id: 'agent_2', agent_name: 'Agent 2' }
+    ];
+    (global.fetch as any).mockResolvedValueOnce({
+      ok: true,
+      json: async () => mockListResponse,
+    });
+
+    const client = new BolnaClient({ apiKey: 'test_key' });
+    const result = await client.agents.listAgents();
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.bolna.ai/v2/agent/all',
+      expect.objectContaining({
+        headers: expect.any(Headers),
+      })
+    );
+    expect(result).toEqual(mockListResponse);
+  });
 });

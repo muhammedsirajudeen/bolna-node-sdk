@@ -239,6 +239,11 @@ export interface TasksConfigV2 {
   task_config?: ConversationConfig;
 }
 
+export interface CallingGuardrails {
+  call_start_hour?: number;
+  call_end_hour?: number;
+}
+
 export interface AgentV2 {
   id?: string;
   agent_name?: string;
@@ -249,9 +254,30 @@ export interface AgentV2 {
   tasks?: TasksConfigV2[];
   ingest_source_config?: IngestSourceConfig;
   agent_prompts?: AgentPrompt;
+  agent_welcome_message?: string;
+  webhook_url?: string;
+  calling_guardrails?: CallingGuardrails;
+  telephony_provider?: 'twilio' | 'plivo' | 'exotel' | 'vobiz' | 'sip-trunk' | 'default' | string;
 }
 
 export interface CreateAgentRequest {
   agent_config: Omit<AgentV2, 'id' | 'agent_status' | 'created_at' | 'updated_at' | 'agent_prompts'>;
+  agent_prompts?: Record<string, AgentPrompt>;
+}
+
+export type UpdateAgentRequest = CreateAgentRequest;
+
+export interface PatchAgentConfig {
+  agent_name?: string;
+  agent_welcome_message?: string;
+  webhook_url?: string | null;
+  ingest_source_config?: IngestSourceConfig;
+  telephony_provider?: 'twilio' | 'plivo' | 'exotel' | 'vobiz' | 'sip-trunk' | 'default' | string;
+  calling_guardrails?: CallingGuardrails;
+  synthesizer?: Partial<Synthesizer>;
+}
+
+export interface PatchAgentRequest {
+  agent_config?: PatchAgentConfig;
   agent_prompts?: Record<string, AgentPrompt>;
 }
