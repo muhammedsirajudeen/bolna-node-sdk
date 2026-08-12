@@ -18,8 +18,13 @@ const client = new BolnaClient({
 });
 
 async function main() {
-  const response = await client.ping();
-  console.log(response);
+  // Check if API is reachable
+  const response = await client.agents.ping();
+  console.log('Ping Response:', response);
+
+  // Retrieve a specific agent
+  const agent = await client.agents.getAgent('your-agent-id');
+  console.log('Agent Data:', agent);
 }
 
 main();
